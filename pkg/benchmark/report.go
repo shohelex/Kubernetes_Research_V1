@@ -104,6 +104,7 @@ type PerRunReport struct {
 	GateRejects          int                         `json:"gate_rejects"`
 	ChangedDuringBind    int                         `json:"changed_during_bind"`
 	AuditMode            string                      `json:"audit_mode,omitempty"`
+	BindStage            bool                        `json:"bind_stage,omitempty"`
 	AuditEntries         uint64                      `json:"audit_entries,omitempty"`
 	AuditBytes           int64                       `json:"audit_bytes,omitempty"`
 	AuditErrors          int                         `json:"audit_errors,omitempty"`
@@ -272,6 +273,7 @@ func BuildReport(cfg ReportConfig, runs []RunMetrics) Report {
 			GateRejects:          rm.GateRejects,
 			ChangedDuringBind:    rm.ChangedDuringBind,
 			AuditMode:            rm.AuditMode,
+			BindStage:            rm.BindStage,
 			AuditEntries:         rm.AuditEntries,
 			AuditBytes:           rm.AuditBytes,
 			AuditErrors:          rm.AuditErrors,

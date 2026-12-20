@@ -38,7 +38,7 @@ func runWithFailingLog(t *testing.T, mode auditlog.Mode) (RunMetrics, int) {
 	}
 	close(podCh)
 	weights, _ := scheduler.GetPerformanceWeights("general", 0.10)
-	cfg := Config{Pods: len(infos), Schedulers: 4, Priority: "balanced", audit: w}
+	cfg := Config{Pods: len(infos), Schedulers: 4, Priority: "balanced", audit: w, BindStage: testBindStage}
 	rm := executeRun(0, client, nil, scheduler.NewNodeResourceTracker(), testNodes(), weights, cfg, podCh)
 	w.Close()
 	pods, _ := client.Tracker().List(corev1.SchemeGroupVersion.WithResource("pods"),

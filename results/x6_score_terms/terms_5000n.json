@@ -1,0 +1,554 @@
+{
+ "nodes": 5000,
+ "sets": [
+  {
+   "priority": "balanced",
+   "candidates": "every node (pod without requirements)",
+   "nodes": 5000,
+   "terms": [
+    {
+     "term": "performance",
+     "min": 0.2242013888888889,
+     "max": 1,
+     "range": 0.775798611111111,
+     "mean": 0.5776255112847218,
+     "sd": 0.25272039395393,
+     "variance_share_of_total": 0.10221595033873825
+    },
+    {
+     "term": "exposure",
+     "min": 0,
+     "max": 1,
+     "range": 1,
+     "mean": 0.6984,
+     "sd": 0.45895254656662027,
+     "variance_share_of_total": 0.33711157053775004
+    },
+    {
+     "term": "isolation",
+     "min": 0,
+     "max": 1,
+     "range": 1,
+     "mean": 0.6512399999999888,
+     "sd": 0.26991565793781436,
+     "variance_share_of_total": 0.116598845107262
+    },
+    {
+     "term": "encryption (storage + traffic)",
+     "min": 0,
+     "max": 1.8770409856034318,
+     "range": 1.8770409856034318,
+     "mean": 1.644161071469814,
+     "sd": 0.3821437550488917,
+     "variance_share_of_total": 0.2337177111739043
+    },
+    {
+     "term": "data protection",
+     "min": 0,
+     "max": 1,
+     "range": 1,
+     "mean": 0.5625,
+     "sd": 0.369754986443726,
+     "variance_share_of_total": 0.21880949813319572
+    },
+    {
+     "term": "total score",
+     "min": 0.6209461805555556,
+     "max": 5.852313142154987,
+     "range": 5.231366961599432,
+     "mean": 4.133926582754535,
+     "sd": 0.7904619229022055,
+     "variance_share_of_total": 1
+    }
+   ]
+  },
+  {
+   "priority": "balanced",
+   "candidates": "nodes that pass the residency gate",
+   "nodes": 1250,
+   "terms": [
+    {
+     "term": "performance",
+     "min": 0.2242013888888889,
+     "max": 1,
+     "range": 0.775798611111111,
+     "mean": 0.5861141076388885,
+     "sd": 0.25584339400971207,
+     "variance_share_of_total": 0.14306964285141582
+    },
+    {
+     "term": "exposure",
+     "min": 0,
+     "max": 1,
+     "range": 1,
+     "mean": 0.7136,
+     "sd": 0.4520785772407329,
+     "variance_share_of_total": 0.4467112937774213
+    },
+    {
+     "term": "isolation",
+     "min": 0,
+     "max": 1,
+     "range": 1,
+     "mean": 0.6540800000000023,
+     "sd": 0.2676777047122144,
+     "variance_share_of_total": 0.15661143781333775
+    },
+    {
+     "term": "encryption (storage + traffic)",
+     "min": 0,
+     "max": 1.8740718538855226,
+     "range": 1.8740718538855226,
+     "mean": 1.6455119951644996,
+     "sd": 0.37352303110736285,
+     "variance_share_of_total": 0.3049536584622449
+    },
+    {
+     "term": "data protection",
+     "min": 1,
+     "max": 1,
+     "range": 0,
+     "mean": 1,
+     "sd": 0,
+     "variance_share_of_total": 0
+    },
+    {
+     "term": "total score",
+     "min": 1.5403255208333333,
+     "max": 5.852313142154987,
+     "range": 4.311987621321654,
+     "mean": 4.599306102803392,
+     "sd": 0.6763951132162275,
+     "variance_share_of_total": 1
+    }
+   ]
+  },
+  {
+   "priority": "balanced",
+   "candidates": "nodes that pass the residency, isolation and encryption gates",
+   "nodes": 1061,
+   "terms": [
+    {
+     "term": "performance",
+     "min": 0.2242013888888889,
+     "max": 1,
+     "range": 0.775798611111111,
+     "mean": 0.5836537080126188,
+     "sd": 0.25461814909886266,
+     "variance_share_of_total": 0.1578561778257613
+    },
+    {
+     "term": "exposure",
+     "min": 0,
+     "max": 1,
+     "range": 1,
+     "mean": 0.7134778510838832,
+     "sd": 0.45213627049442806,
+     "variance_share_of_total": 0.4977618005556473
+    },
+    {
+     "term": "isolation",
+     "min": 0.5,
+     "max": 1,
+     "range": 0.5,
+     "mean": 0.7341187558906724,
+     "sd": 0.19446851380664487,
+     "variance_share_of_total": 0.0920834240483154
+    },
+    {
+     "term": "encryption (storage + traffic)",
+     "min": 0.7856857257097162,
+     "max": 1.8740718538855226,
+     "range": 1.0883861281758063,
+     "mean": 1.6461835835847036,
+     "sd": 0.3638913611816096,
+     "variance_share_of_total": 0.3224232567891387
+    },
+    {
+     "term": "data protection",
+     "min": 1,
+     "max": 1,
+     "range": 0,
+     "mean": 1,
+     "sd": 0,
+     "variance_share_of_total": 0
+    },
+    {
+     "term": "total score",
+     "min": 2.6193306167116486,
+     "max": 5.852313142154987,
+     "range": 3.2329825254433384,
+     "mean": 4.6774338985718735,
+     "sd": 0.6408532118684009,
+     "variance_share_of_total": 1
+    }
+   ]
+  },
+  {
+   "priority": "privacy",
+   "candidates": "every node (pod without requirements)",
+   "nodes": 5000,
+   "terms": [
+    {
+     "term": "performance",
+     "min": 0.11210069444444445,
+     "max": 0.5,
+     "range": 0.3878993055555555,
+     "mean": 0.2888127556423609,
+     "sd": 0.126360196976965,
+     "variance_share_of_total": 0.0071270071946753786
+    },
+    {
+     "term": "exposure",
+     "min": 0,
+     "max": 2,
+     "range": 2,
+     "mean": 1.3968,
+     "sd": 0.9179050931332405,
+     "variance_share_of_total": 0.37608167111591223
+    },
+    {
+     "term": "isolation",
+     "min": 0,
+     "max": 2,
+     "range": 2,
+     "mean": 1.3024799999999777,
+     "sd": 0.5398313158756287,
+     "variance_share_of_total": 0.13007767264759032
+    },
+    {
+     "term": "encryption (storage + traffic)",
+     "min": 0,
+     "max": 3.7540819712068636,
+     "range": 3.7540819712068636,
+     "mean": 3.288322142939628,
+     "sd": 0.7642875100977834,
+     "variance_share_of_total": 0.26073548068213004
+    },
+    {
+     "term": "data protection",
+     "min": 0,
+     "max": 2,
+     "range": 2,
+     "mean": 1.125,
+     "sd": 0.739509972887452,
+     "variance_share_of_total": 0.24410387808018413
+    },
+    {
+     "term": "total score",
+     "min": 0.7604730902777778,
+     "max": 10.22395750985438,
+     "range": 9.463484419576602,
+     "mean": 7.401414898581978,
+     "sd": 1.4967756028255403,
+     "variance_share_of_total": 1
+    }
+   ]
+  },
+  {
+   "priority": "privacy",
+   "candidates": "nodes that pass the residency gate",
+   "nodes": 1250,
+   "terms": [
+    {
+     "term": "performance",
+     "min": 0.11210069444444445,
+     "max": 0.5,
+     "range": 0.3878993055555555,
+     "mean": 0.29305705381944425,
+     "sd": 0.12792169700485603,
+     "variance_share_of_total": 0.010192651599305132
+    },
+    {
+     "term": "exposure",
+     "min": 0,
+     "max": 2,
+     "range": 2,
+     "mean": 1.4272,
+     "sd": 0.9041571544814658,
+     "variance_share_of_total": 0.509197897438161
+    },
+    {
+     "term": "isolation",
+     "min": 0,
+     "max": 2,
+     "range": 2,
+     "mean": 1.3081600000000047,
+     "sd": 0.5353554094244288,
+     "variance_share_of_total": 0.17851846586411424
+    },
+    {
+     "term": "encryption (storage + traffic)",
+     "min": 0,
+     "max": 3.748143707771045,
+     "range": 3.748143707771045,
+     "mean": 3.2910239903289993,
+     "sd": 0.7470460622147257,
+     "variance_share_of_total": 0.3476110048438153
+    },
+    {
+     "term": "data protection",
+     "min": 2,
+     "max": 2,
+     "range": 0,
+     "mean": 2,
+     "sd": 0,
+     "variance_share_of_total": 0
+    },
+    {
+     "term": "total score",
+     "min": 2.7201627604166667,
+     "max": 10.22395750985438,
+     "range": 7.503794749437713,
+     "mean": 8.319441044148448,
+     "sd": 1.2670700406092357,
+     "variance_share_of_total": 1
+    }
+   ]
+  },
+  {
+   "priority": "privacy",
+   "candidates": "nodes that pass the residency, isolation and encryption gates",
+   "nodes": 1061,
+   "terms": [
+    {
+     "term": "performance",
+     "min": 0.11210069444444445,
+     "max": 0.5,
+     "range": 0.3878993055555555,
+     "mean": 0.2918268540063094,
+     "sd": 0.12730907454943133,
+     "variance_share_of_total": 0.011363449213776933
+    },
+    {
+     "term": "exposure",
+     "min": 0,
+     "max": 2,
+     "range": 2,
+     "mean": 1.4269557021677663,
+     "sd": 0.9042725409888561,
+     "variance_share_of_total": 0.5733108219473622
+    },
+    {
+     "term": "isolation",
+     "min": 1,
+     "max": 2,
+     "range": 1,
+     "mean": 1.4682375117813449,
+     "sd": 0.38893702761328974,
+     "variance_share_of_total": 0.1060596121878687
+    },
+    {
+     "term": "encryption (storage + traffic)",
+     "min": 1.5713714514194324,
+     "max": 3.748143707771045,
+     "range": 2.1767722563516125,
+     "mean": 3.2923671671694072,
+     "sd": 0.7277827223632192,
+     "variance_share_of_total": 0.371359839502311
+    },
+    {
+     "term": "data protection",
+     "min": 2,
+     "max": 2,
+     "range": 0,
+     "mean": 2,
+     "sd": 0,
+     "variance_share_of_total": 0
+    },
+    {
+     "term": "total score",
+     "min": 4.8491495146732975,
+     "max": 10.22395750985438,
+     "range": 5.374807995181082,
+     "mean": 8.47938723512481,
+     "sd": 1.1942748136788623,
+     "variance_share_of_total": 1
+    }
+   ]
+  },
+  {
+   "priority": "performance",
+   "candidates": "every node (pod without requirements)",
+   "nodes": 5000,
+   "terms": [
+    {
+     "term": "performance",
+     "min": 0.6726041666666667,
+     "max": 3,
+     "range": 2.327395833333333,
+     "mean": 1.7328765338541707,
+     "sd": 0.7581611818617866,
+     "variance_share_of_total": 0.9115919533902905
+    },
+    {
+     "term": "exposure",
+     "min": 0,
+     "max": 0.3,
+     "range": 0.3,
+     "mean": 0.20951999999998652,
+     "sd": 0.1376857639699931,
+     "variance_share_of_total": 0.030064602841201122
+    },
+    {
+     "term": "isolation",
+     "min": 0,
+     "max": 0.3,
+     "range": 0.3,
+     "mean": 0.1953719999999967,
+     "sd": 0.08097469738134257,
+     "variance_share_of_total": 0.010398628454965784
+    },
+    {
+     "term": "encryption (storage + traffic)",
+     "min": 0,
+     "max": 0.5631122956810295,
+     "range": 0.5631122956810295,
+     "mean": 0.493248321440942,
+     "sd": 0.11464312651466747,
+     "variance_share_of_total": 0.020843633910840265
+    },
+    {
+     "term": "data protection",
+     "min": 0,
+     "max": 0.3,
+     "range": 0.3,
+     "mean": 0.16874999999999674,
+     "sd": 0.11092649593311513,
+     "variance_share_of_total": 0.019514075558908838
+    },
+    {
+     "term": "total score",
+     "min": 1.0528385416666668,
+     "max": 4.446986911396496,
+     "range": 3.3941483697298294,
+     "mean": 2.799766855295107,
+     "sd": 0.7940745974601207,
+     "variance_share_of_total": 1
+    }
+   ]
+  },
+  {
+   "priority": "performance",
+   "candidates": "nodes that pass the residency gate",
+   "nodes": 1250,
+   "terms": [
+    {
+     "term": "performance",
+     "min": 0.6726041666666667,
+     "max": 3,
+     "range": 2.327395833333333,
+     "mean": 1.758342322916667,
+     "sd": 0.7675301820291379,
+     "variance_share_of_total": 0.952087023162262
+    },
+    {
+     "term": "exposure",
+     "min": 0,
+     "max": 0.3,
+     "range": 0.3,
+     "mean": 0.21408000000000352,
+     "sd": 0.13562357317221713,
+     "variance_share_of_total": 0.02972734239276671
+    },
+    {
+     "term": "isolation",
+     "min": 0,
+     "max": 0.3,
+     "range": 0.3,
+     "mean": 0.19622400000000323,
+     "sd": 0.08030331141366415,
+     "variance_share_of_total": 0.010422037453166503
+    },
+    {
+     "term": "encryption (storage + traffic)",
+     "min": 0,
+     "max": 0.5622215561656567,
+     "range": 0.5622215561656567,
+     "mean": 0.49365359854935087,
+     "sd": 0.11205690933220872,
+     "variance_share_of_total": 0.02029378246154507
+    },
+    {
+     "term": "data protection",
+     "min": 0.3,
+     "max": 0.3,
+     "range": 0,
+     "mean": 0.30000000000000676,
+     "sd": 6.772360450213455e-15,
+     "variance_share_of_total": 7.412519527229123e-29
+    },
+    {
+     "term": "total score",
+     "min": 1.1109765625,
+     "max": 4.446986911396496,
+     "range": 3.3360103488964956,
+     "mean": 2.962299921466017,
+     "sd": 0.786605791404495,
+     "variance_share_of_total": 1
+    }
+   ]
+  },
+  {
+   "priority": "performance",
+   "candidates": "nodes that pass the residency, isolation and encryption gates",
+   "nodes": 1061,
+   "terms": [
+    {
+     "term": "performance",
+     "min": 0.6726041666666667,
+     "max": 3,
+     "range": 2.327395833333333,
+     "mean": 1.7509611240378569,
+     "sd": 0.7638544472965868,
+     "variance_share_of_total": 0.9605930380634999
+    },
+    {
+     "term": "exposure",
+     "min": 0,
+     "max": 0.3,
+     "range": 0.3,
+     "mean": 0.21404335532516766,
+     "sd": 0.13564088114832737,
+     "variance_share_of_total": 0.03029000998335779
+    },
+    {
+     "term": "isolation",
+     "min": 0.15,
+     "max": 0.3,
+     "range": 0.15,
+     "mean": 0.22023562676720396,
+     "sd": 0.05834055414199354,
+     "variance_share_of_total": 0.005603499164885138
+    },
+    {
+     "term": "encryption (storage + traffic)",
+     "min": 0.23570571771291485,
+     "max": 0.5622215561656567,
+     "range": 0.3265158384527419,
+     "mean": 0.4938550750754114,
+     "sd": 0.10916740835448294,
+     "variance_share_of_total": 0.01962023533366356
+    },
+    {
+     "term": "data protection",
+     "min": 0.3,
+     "max": 0.3,
+     "range": 0,
+     "mean": 0.300000000000006,
+     "sd": 5.995204332975845e-15,
+     "variance_share_of_total": 5.917335465497689e-29
+    },
+    {
+     "term": "total score",
+     "min": 1.4869202787634948,
+     "max": 4.446986911396496,
+     "range": 2.9600666326330014,
+     "mean": 2.979095181205632,
+     "sd": 0.7793649922696578,
+     "variance_share_of_total": 1
+    }
+   ]
+  }
+ ]
+}

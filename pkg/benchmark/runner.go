@@ -79,7 +79,13 @@ type Config struct {
 
 	AuditLog  string
 	AuditMode string
-	audit     *auditlog.Writer
+
+	BindStage bool
+
+	HoldBind    string
+	HoldBindOut string
+	hold        *holdBind
+	audit       *auditlog.Writer
 }
 
 func Run(cfg Config) (Report, error) {
@@ -120,10 +126,12 @@ func Run(cfg Config) (Report, error) {
 	if err != nil {
 		return Report{}, err
 	}
+	hold, err := newHoldBind(cfg.HoldBind, cfg.HoldBindOut)
+	if err != nil {
+		return Report{}, err
+	}
+	cfg.hold = hold
 	if cs.federated() {
-		if cfg.RealNodes {
-			return Report{}, fmt.Errorf("a federation of real-node clusters is not supported")
-		}
 		clientset, setupClient = cs.primary()
 		fmt.Printf("\n  Federation: %d clusters %v, every API server answered\n", len(cs.names), cs.names)
 	} else {
@@ -176,7 +184,7 @@ func Run(cfg Config) (Report, error) {
 	tracker := scheduler.NewNodeResourceTracker()
 
 	var nodes []types.Node
-	if cfg.RealNodes {
+	if cfg.RealNodes && !cs.federated() {
 		if cfg.SkipNodeCreation {
 			fmt.Println("\n  Reusing existing real-node labels...")
 		} else {
@@ -676,6 +684,8 @@ func Run(cfg Config) (Report, error) {
 	return report, nil
 }
 
+const bindStageWaiters = 256
+
 type workerResult struct {
 	podLatencies      []PodLatency
 	filterPassCounts  []int
@@ -897,8 +907,143 @@ func executeRun(runIndex int, clientset kubernetes.Interface, cs *clusterSet,
 	go sysMonitor.Run(ctx, 100*time.Millisecond)
 
 	rm.StartTime = time.Now()
+	rm.BindStage = cfg.BindStage
 
-	resultCh := make(chan workerResult, cfg.Schedulers)
+	type pendingBind struct {
+		workerID                     int
+		pi                           generators.PodInfo
+		pod                          types.Pod
+		chosen                       types.Node
+		bestNode                     string
+		sourceCluster, targetCluster string
+		migrated                     bool
+		podStart                     time.Time
+		filterDur, rankDur           time.Duration
+		durable                      <-chan error
+	}
+
+	var bindCh chan pendingBind
+	var bindSem chan struct{}
+	stageWorkers := 0
+	if cfg.BindStage {
+		stageWorkers = bindStageWaiters
+		bindCh = make(chan pendingBind, 4*bindStageWaiters)
+		bindSem = make(chan struct{}, cfg.Schedulers)
+	}
+
+	completeBind := func(wr *workerResult, p pendingBind) {
+		pi, pod, chosen, bestNode := p.pi, p.pod, p.chosen, p.bestNode
+		var auditErr error
+		if p.durable != nil {
+			if err := <-p.durable; err != nil {
+				wr.auditErrors++
+				auditErr = err
+			}
+		}
+
+		var bindDur, migrationDur time.Duration
+		if bindSem != nil {
+			bindSem <- struct{}{}
+		}
+
+		var held *HoldRecord
+		holdClient := clientset
+		if cs.federated() {
+			holdClient = cs.clients[p.targetCluster]
+		}
+		if auditErr == nil && cfg.hold.claim(pod.GDPRRequired) {
+			held = &HoldRecord{Pod: pi.Name, Namespace: pi.Namespace, Node: bestNode,
+				SourceCluster: p.sourceCluster, TargetCluster: p.targetCluster,
+				Moved:           cs.federated() && p.targetCluster != p.sourceCluster,
+				RegionAtBooking: string(chosen.Region)}
+			cfg.hold.beforeBind(holdClient, held)
+		}
+		bindStart := time.Now()
+		var bindErr error
+		switch {
+		case auditErr != nil:
+			bindErr = fmt.Errorf("decision not recorded, not bound: %w", auditErr)
+		case cs.federated() && p.targetCluster != p.sourceCluster:
+			bindErr = migratePod(cs.clients[p.sourceCluster], cs.clients[p.targetCluster],
+				pi.Name, pi.Namespace, bestNode)
+
+			migrationDur = time.Since(bindStart)
+		case cs.federated():
+			bindErr = generators.BindPod(cs.clients[p.targetCluster], pi.Name, pi.Namespace, bestNode)
+		default:
+			bindErr = generators.BindPod(clientset, pi.Name, pi.Namespace, bestNode)
+		}
+		bindDur = time.Since(bindStart)
+		if held != nil {
+			cfg.hold.afterBind(holdClient, held, bindErr)
+		}
+		if bindSem != nil {
+			<-bindSem
+		}
+
+		if errors.Is(bindErr, errHomeCopyLeft) {
+			wr.homeCopiesLeft++
+			bindErr = nil
+		}
+		if bindErr != nil {
+			wr.failed++
+
+			if apierrors.IsConflict(bindErr) || apierrors.IsAlreadyExists(bindErr) {
+				wr.bindConflicts++
+			} else {
+				wr.bindOtherErrors++
+			}
+			tracker.Release(bestNode, pod)
+		} else {
+			wr.scheduled++
+
+			wr.violations.Record(pod, chosen)
+			outcome := "bound"
+			if scheduler.Live != nil && len(scheduler.CheckViolations(pod, chosen)) == 0 &&
+				len(scheduler.CheckViolations(pod, scheduler.CurrentNode(chosen))) > 0 {
+				wr.changedDuringBind++
+				outcome = "changed_during_bind"
+			}
+			if p.migrated {
+				wr.migrationCount++
+			}
+			if cfg.audit != nil {
+				cfg.audit.Append(outcomeEntry(p.workerID, pi, pod, bestNode, outcome), false)
+			}
+		}
+		if bindErr != nil && cfg.audit != nil {
+			cfg.audit.Append(outcomeEntry(p.workerID, pi, pod, bestNode, "failed"), false)
+		}
+
+		podEnd := time.Now()
+		wr.podLatencies = append(wr.podLatencies, PodLatency{
+			TotalNs:            podEnd.Sub(p.podStart).Nanoseconds(),
+			FilterNs:           p.filterDur.Nanoseconds(),
+			RankNs:             p.rankDur.Nanoseconds(),
+			BindNs:             bindDur.Nanoseconds(),
+			EncryptionRequired: pod.EncryptionRequired,
+			ResidencyRequired:  pod.GDPRRequired,
+			Migrated:           p.migrated,
+			SourceCluster:      p.sourceCluster,
+			TargetCluster:      p.targetCluster,
+			MigrationNs:        migrationDur.Nanoseconds(),
+			Bound:              bindErr == nil,
+		})
+	}
+
+	resultCh := make(chan workerResult, cfg.Schedulers+stageWorkers)
+	var stageWg sync.WaitGroup
+	for i := 0; i < stageWorkers; i++ {
+		stageWg.Add(1)
+		go func() {
+			defer stageWg.Done()
+			var sr workerResult
+			for p := range bindCh {
+				completeBind(&sr, p)
+			}
+			resultCh <- sr
+		}()
+	}
 	var wg sync.WaitGroup
 
 	for w := 0; w < cfg.Schedulers; w++ {
@@ -939,7 +1084,7 @@ func executeRun(runIndex int, clientset kubernetes.Interface, cs *clusterSet,
 
 				podStart := time.Now()
 
-				var filterDur, rankDur, bindDur, migrationDur time.Duration
+				var filterDur, rankDur time.Duration
 				migrated := false
 				targetCluster := sourceCluster
 				var chosen types.Node
@@ -1058,81 +1203,17 @@ func executeRun(runIndex int, clientset kubernetes.Interface, cs *clusterSet,
 					migrated = true
 				}
 
-				var auditErr error
+				p := pendingBind{workerID: workerID, pi: pi, pod: pod, chosen: chosen, bestNode: bestNode,
+					sourceCluster: sourceCluster, targetCluster: targetCluster, migrated: migrated,
+					podStart: podStart, filterDur: filterDur, rankDur: rankDur}
 				if cfg.audit != nil {
-					if err := cfg.audit.Append(rec.entry(workerID, pi, pod, chosen), true); err != nil {
-						wr.auditErrors++
-						if cfg.audit.Mode() == auditlog.Sync {
-							auditErr = err
-						}
-					}
+					p.durable = cfg.audit.Submit(rec.entry(workerID, pi, pod, chosen))
 				}
-
-				bindStart := time.Now()
-				var bindErr error
-				switch {
-				case auditErr != nil:
-					bindErr = fmt.Errorf("decision not recorded, not bound: %w", auditErr)
-				case cs.federated() && targetCluster != sourceCluster:
-					bindErr = migratePod(cs.clients[sourceCluster], cs.clients[targetCluster],
-						pi.Name, pi.Namespace, bestNode)
-
-					migrationDur = time.Since(bindStart)
-				case cs.federated():
-					bindErr = generators.BindPod(cs.clients[targetCluster], pi.Name, pi.Namespace, bestNode)
-				default:
-					bindErr = generators.BindPod(clientset, pi.Name, pi.Namespace, bestNode)
-				}
-				bindDur = time.Since(bindStart)
-
-				if errors.Is(bindErr, errHomeCopyLeft) {
-					wr.homeCopiesLeft++
-					bindErr = nil
-				}
-				if bindErr != nil {
-					wr.failed++
-
-					if apierrors.IsConflict(bindErr) || apierrors.IsAlreadyExists(bindErr) {
-						wr.bindConflicts++
-					} else {
-						wr.bindOtherErrors++
-					}
-					tracker.Release(bestNode, pod)
+				if bindCh != nil {
+					bindCh <- p
 				} else {
-					wr.scheduled++
-
-					wr.violations.Record(pod, chosen)
-					outcome := "bound"
-					if scheduler.Live != nil && len(scheduler.CheckViolations(pod, chosen)) == 0 &&
-						len(scheduler.CheckViolations(pod, scheduler.CurrentNode(chosen))) > 0 {
-						wr.changedDuringBind++
-						outcome = "changed_during_bind"
-					}
-					if migrated {
-						wr.migrationCount++
-					}
-					if cfg.audit != nil {
-						cfg.audit.Append(outcomeEntry(workerID, pi, pod, bestNode, outcome), false)
-					}
+					completeBind(&wr, p)
 				}
-				if bindErr != nil && cfg.audit != nil {
-					cfg.audit.Append(outcomeEntry(workerID, pi, pod, bestNode, "failed"), false)
-				}
-
-				podEnd := time.Now()
-				wr.podLatencies = append(wr.podLatencies, PodLatency{
-					TotalNs:            podEnd.Sub(podStart).Nanoseconds(),
-					FilterNs:           filterDur.Nanoseconds(),
-					RankNs:             rankDur.Nanoseconds(),
-					BindNs:             bindDur.Nanoseconds(),
-					EncryptionRequired: pod.EncryptionRequired,
-					ResidencyRequired:  pod.GDPRRequired,
-					Migrated:           migrated,
-					SourceCluster:      sourceCluster,
-					TargetCluster:      targetCluster,
-					MigrationNs:        migrationDur.Nanoseconds(),
-					Bound:              bindErr == nil,
-				})
 			}
 
 			resultCh <- wr
@@ -1159,6 +1240,10 @@ func executeRun(runIndex int, clientset kubernetes.Interface, cs *clusterSet,
 	}
 
 	wg.Wait()
+	if bindCh != nil {
+		close(bindCh)
+		stageWg.Wait()
+	}
 	churnCancel()
 	if churnDone != nil {
 		<-churnDone

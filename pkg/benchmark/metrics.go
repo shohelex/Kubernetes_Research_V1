@@ -48,6 +48,7 @@ type RunMetrics struct {
 	ChangedDuringBind int
 
 	AuditMode    string
+	BindStage    bool
 	AuditEntries uint64
 	AuditBytes   int64
 	AuditErrors  int

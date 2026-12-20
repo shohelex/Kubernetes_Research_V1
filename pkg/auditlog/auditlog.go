@@ -124,15 +124,24 @@ func NewWriter(f, anchor *os.File, mode Mode, anchorEvery uint64) (*Writer, erro
 }
 
 func (w *Writer) Append(e Entry, wait bool) error {
-	r := request{e: e}
-	if wait && w.mode == Sync {
-		r.done = make(chan error, 1)
+	if !wait {
+		w.ch <- request{e: e}
+		return nil
 	}
-	w.ch <- r
-	if r.done != nil {
-		return <-r.done
+	if done := w.Submit(e); done != nil {
+		return <-done
 	}
 	return nil
+}
+
+func (w *Writer) Submit(e Entry) <-chan error {
+	if w.mode != Sync {
+		w.ch <- request{e: e}
+		return nil
+	}
+	done := make(chan error, 1)
+	w.ch <- request{e: e, done: done}
+	return done
 }
 
 func (w *Writer) Mode() Mode { return w.mode }

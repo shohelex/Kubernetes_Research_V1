@@ -1,0 +1,420 @@
+{
+  "scheduler": "gated-scheduler",
+  "language": "go",
+  "version": "1.0.0",
+  "benchmark_type": "kwok",
+  "config": {
+    "pods": 1,
+    "nodes": 4,
+    "clusters": 3,
+    "runs": 1,
+    "priority": "balanced",
+    "workload_type": "general",
+    "cr_threshold": 0.1,
+    "mixed_workload": false,
+    "timing_mode": "scheduling_only",
+    "scheduler_instances": 1,
+    "queue_backend": "in-memory channel",
+    "scorer": "ahp",
+    "privacy_gates": true,
+    "disable_reuse": false,
+    "reuse_classes": true,
+    "recheck_gates": true,
+    "client_qps": 5000,
+    "client_burst": 10000,
+    "arrival_batch": 0,
+    "arrival_interval_ms": 0,
+    "offered_rate_pods_sec": 0,
+    "federated": true,
+    "cluster_names": [
+      "us",
+      "eu",
+      "asia"
+    ],
+    "cluster_regions": {
+      "asia": "Asia",
+      "eu": "Europe",
+      "us": "United States"
+    },
+    "move_penalty": 0.1,
+    "utilization_limit": 0.9
+  },
+  "aggregate": {
+    "throughput_pods_sec": {
+      "mean": 2.512156797773827,
+      "std": 0,
+      "ci95_lo": 2.512156797773827,
+      "ci95_hi": 2.512156797773827,
+      "min": 2.512156797773827,
+      "max": 2.512156797773827,
+      "cv_pct": 0
+    },
+    "p50_latency_ms": {
+      "mean": 397.736318,
+      "std": 0,
+      "ci95_lo": 397.736318,
+      "ci95_hi": 397.736318,
+      "min": 397.736318,
+      "max": 397.736318,
+      "cv_pct": 0
+    },
+    "p95_latency_ms": {
+      "mean": 397.736318,
+      "std": 0,
+      "ci95_lo": 397.736318,
+      "ci95_hi": 397.736318,
+      "min": 397.736318,
+      "max": 397.736318,
+      "cv_pct": 0
+    },
+    "p99_latency_ms": {
+      "mean": 397.736318,
+      "std": 0,
+      "ci95_lo": 397.736318,
+      "ci95_hi": 397.736318,
+      "min": 397.736318,
+      "max": 397.736318,
+      "cv_pct": 0
+    },
+    "p999_latency_ms": {
+      "mean": 397.736318,
+      "std": 0,
+      "ci95_lo": 397.736318,
+      "ci95_hi": 397.736318,
+      "min": 397.736318,
+      "max": 397.736318,
+      "cv_pct": 0
+    },
+    "queue_reuse_rate": {
+      "mean": 0,
+      "std": 0,
+      "ci95_lo": 0,
+      "ci95_hi": 0,
+      "min": 0,
+      "max": 0,
+      "cv_pct": 0
+    },
+    "filter_pass_rate": {
+      "mean": 0.5,
+      "std": 0,
+      "ci95_lo": 0.5,
+      "ci95_hi": 0.5,
+      "min": 0.5,
+      "max": 0.5,
+      "cv_pct": 0
+    },
+    "scheduled_count": {
+      "mean": 1,
+      "std": 0,
+      "ci95_lo": 1,
+      "ci95_hi": 1,
+      "min": 1,
+      "max": 1,
+      "cv_pct": 0
+    },
+    "failed_count": {
+      "mean": 0,
+      "std": 0,
+      "ci95_lo": 0,
+      "ci95_hi": 0,
+      "min": 0,
+      "max": 0,
+      "cv_pct": 0
+    },
+    "peak_cpu_pct": {
+      "mean": 4.938271605038079,
+      "std": 0,
+      "ci95_lo": 4.938271605038079,
+      "ci95_hi": 4.938271605038079,
+      "min": 4.938271605038079,
+      "max": 4.938271605038079,
+      "cv_pct": 0
+    },
+    "peak_memory_mb": {
+      "mean": 729.1328125,
+      "std": 0,
+      "ci95_lo": 729.1328125,
+      "ci95_hi": 729.1328125,
+      "min": 729.1328125,
+      "max": 729.1328125,
+      "cv_pct": 0
+    },
+    "avg_cpu_pct": {
+      "mean": 2.758372469147254,
+      "std": 0,
+      "ci95_lo": 2.758372469147254,
+      "ci95_hi": 2.758372469147254,
+      "min": 2.758372469147254,
+      "max": 2.758372469147254,
+      "cv_pct": 0
+    },
+    "avg_memory_mb": {
+      "mean": 728.96875,
+      "std": 0,
+      "ci95_lo": 728.96875,
+      "ci95_hi": 728.96875,
+      "min": 728.96875,
+      "max": 728.96875,
+      "cv_pct": 0
+    },
+    "proc_peak_cpu_pct": {
+      "mean": 19.92743980762369,
+      "std": 0,
+      "ci95_lo": 19.92743980762369,
+      "ci95_hi": 19.92743980762369,
+      "min": 19.92743980762369,
+      "max": 19.92743980762369,
+      "cv_pct": 0
+    },
+    "proc_avg_cpu_pct": {
+      "mean": 6.6424799358745625,
+      "std": 0,
+      "ci95_lo": 6.6424799358745625,
+      "ci95_hi": 6.6424799358745625,
+      "min": 6.6424799358745625,
+      "max": 6.6424799358745625,
+      "cv_pct": 0
+    },
+    "proc_peak_rss_mb": {
+      "mean": 34.64453125,
+      "std": 0,
+      "ci95_lo": 34.64453125,
+      "ci95_hi": 34.64453125,
+      "min": 34.64453125,
+      "max": 34.64453125,
+      "cv_pct": 0
+    },
+    "proc_avg_rss_mb": {
+      "mean": 34.64453125,
+      "std": 0,
+      "ci95_lo": 34.64453125,
+      "ci95_hi": 34.64453125,
+      "min": 34.64453125,
+      "max": 34.64453125,
+      "cv_pct": 0
+    },
+    "enc_mean_latency_ms": {
+      "mean": 0,
+      "std": 0,
+      "ci95_lo": 0,
+      "ci95_hi": 0,
+      "min": 0,
+      "max": 0,
+      "cv_pct": 0
+    },
+    "non_enc_mean_latency_ms": {
+      "mean": 397.736318,
+      "std": 0,
+      "ci95_lo": 397.736318,
+      "ci95_hi": 397.736318,
+      "min": 397.736318,
+      "max": 397.736318,
+      "cv_pct": 0
+    },
+    "enc_p99_latency_ms": {
+      "mean": 0,
+      "std": 0,
+      "ci95_lo": 0,
+      "ci95_hi": 0,
+      "min": 0,
+      "max": 0,
+      "cv_pct": 0
+    },
+    "non_enc_p99_latency_ms": {
+      "mean": 397.736318,
+      "std": 0,
+      "ci95_lo": 397.736318,
+      "ci95_hi": 397.736318,
+      "min": 397.736318,
+      "max": 397.736318,
+      "cv_pct": 0
+    },
+    "migration_rate": {
+      "mean": 1,
+      "std": 0,
+      "ci95_lo": 1,
+      "ci95_hi": 1,
+      "min": 1,
+      "max": 1,
+      "cv_pct": 0
+    },
+    "migration_count": {
+      "mean": 1,
+      "std": 0,
+      "ci95_lo": 1,
+      "ci95_hi": 1,
+      "min": 1,
+      "max": 1,
+      "cv_pct": 0
+    },
+    "last_create_to_last_bind_ms": {
+      "mean": 398.767389,
+      "std": 0,
+      "ci95_lo": 398.767389,
+      "ci95_hi": 398.767389,
+      "min": 398.767389,
+      "max": 398.767389,
+      "cv_pct": 0
+    },
+    "job_makespan_ms": {
+      "mean": 0,
+      "std": 0,
+      "ci95_lo": 0,
+      "ci95_hi": 0,
+      "min": 0,
+      "max": 0,
+      "cv_pct": 0
+    }
+  },
+  "per_run": [
+    {
+      "run": 1,
+      "throughput_pods_sec": 2.512156797773827,
+      "duration_ms": 398.064325,
+      "scheduled": 1,
+      "failed": 0,
+      "queue_reuse_count": 0,
+      "queue_reuse_rate": 0,
+      "migration_count": 1,
+      "migration_rate": 1,
+      "last_create_to_last_bind_ms": 398.767389,
+      "migration_details": {
+        "total_migrations": 1,
+        "migration_rate_pct": 100,
+        "mean_migration_latency_ms": 105.793151,
+        "p50_migration_latency_ms": 105.793151,
+        "p95_migration_latency_ms": 105.793151,
+        "p99_migration_latency_ms": 105.793151,
+        "mean_local_latency_ms": 0,
+        "mean_migrated_latency_ms": 397.736318,
+        "cluster_flows": {
+          "us-\u003eeu": 1
+        },
+        "per_home_cluster": {
+          "us": {
+            "pods": 1,
+            "migrated": 1,
+            "residency_pods": 1,
+            "residency_migrated": 1,
+            "mean_latency_ms": 397.736318,
+            "p50_latency_ms": 397.736318,
+            "p99_latency_ms": 397.736318
+          }
+        }
+      },
+      "filter_pass_rate": 0.5,
+      "latency_percentiles_ms": {
+        "p50": 397.736318,
+        "p90": 397.736318,
+        "p95": 397.736318,
+        "p99": 397.736318,
+        "p999": 397.736318,
+        "max": 397.736318
+      },
+      "filter_percentiles_ms": {
+        "p50": 0.003447,
+        "p95": 0.003447,
+        "p99": 0.003447
+      },
+      "rank_percentiles_ms": {
+        "p50": 0.005771,
+        "p95": 0.005771,
+        "p99": 0.005771
+      },
+      "bind_percentiles_ms": {
+        "p50": 105.793211,
+        "p95": 105.793211,
+        "p99": 105.793211
+      },
+      "system": {
+        "peak_cpu_pct": 4.938271605038079,
+        "peak_memory_mb": 729.1328125,
+        "avg_cpu_pct": 2.758372469147254,
+        "avg_memory_mb": 728.96875,
+        "proc_peak_cpu_pct": 19.92743980762369,
+        "proc_avg_cpu_pct": 6.6424799358745625,
+        "proc_peak_rss_mb": 34.64453125,
+        "proc_avg_rss_mb": 34.64453125,
+        "cpu_samples": [
+          2.054794520555707,
+          4.938271605038079,
+          1.2820512818479761
+        ],
+        "memory_samples": [
+          728.88671875,
+          728.88671875,
+          729.1328125
+        ],
+        "proc_cpu_samples": [
+          0,
+          0,
+          19.92743980762369
+        ],
+        "proc_rss_samples": [
+          34.64453125,
+          34.64453125,
+          34.64453125
+        ]
+      },
+      "encryption_overhead": {
+        "enc_pods": 0,
+        "non_enc_pods": 1,
+        "enc_mean_latency_ms": 0,
+        "non_enc_mean_latency_ms": 397.736318,
+        "enc_p99_latency_ms": 0,
+        "non_enc_p99_latency_ms": 397.736318
+      },
+      "success_rate": 1,
+      "bind_conflicts": 0,
+      "bind_other_errors": 0,
+      "reserve_rejects": 0,
+      "gate_rejects": 0,
+      "changed_during_bind": 0,
+      "bind_stage": true,
+      "label_changes": 0,
+      "label_patch_errors": 0,
+      "reuse_fallbacks": 0,
+      "capacity_waits": 0,
+      "home_copies_left": 0,
+      "stale_rankings": 0,
+      "placement": {
+        "cpu_jain": 0.49635332252836306,
+        "cpu_imbalance": 0.5036466774716369,
+        "cpu_cv": 1.0073201465030968,
+        "mem_jain": 0.37353078206686496,
+        "mem_cv": 1.2950503979063754,
+        "pod_jain": 0.32,
+        "pod_cv": 1.4577379737113252,
+        "mean_cpu_util": 0.0546875,
+        "max_cpu_util": 0.11875,
+        "nodes_used": 2,
+        "nodes_empty": 2,
+        "nodes_over_90pct_cpu": 0,
+        "nodes_total": 4,
+        "shadow_checked": 0,
+        "misplaced": 0,
+        "misplacement_rate": 0,
+        "score_regret_mean": 0,
+        "score_regret_max": 0,
+        "score_regret_rel_mean": 0,
+        "score_regret_rel_max": 0,
+        "shadow_not_passing": 0,
+        "shadow_raced": 0
+      },
+      "violations": {
+        "gdpr_pods": 1,
+        "isolation_pods": 1,
+        "encryption_pods": 0,
+        "residency_violations": 0,
+        "isolation_violations": 0,
+        "encryption_violations": 0,
+        "pods_violating": 0,
+        "pods_checked": 1,
+        "unconstrained_on_compliant": 0,
+        "unconstrained_on_compliant_cpu_m": 0,
+        "residency_violation_rate": 0,
+        "overall_violation_rate": 0
+      }
+    }
+  ]
+}

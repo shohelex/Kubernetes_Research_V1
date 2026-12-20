@@ -1,0 +1,170 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: privacy-pods-go-through-the-gates
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups: [""]
+      apiVersions: ["v1"]
+      operations: ["CREATE"]
+      resources: ["pods"]
+  matchConditions:
+  - name: has-a-privacy-requirement
+    expression: >-
+      has(object.metadata.annotations) &&
+      ['placement-gates/gdpr-required', 'placement-gates/isolation-required', 'placement-gates/encryption-required']
+        .exists(k, k in object.metadata.annotations && object.metadata.annotations[k] == 'true')
+  validations:
+  - expression: "object.spec.schedulerName == 'gated-scheduler'"
+    message: "a pod with a privacy requirement must be placed by the gated scheduler"
+    reason: Forbidden
+  - expression: >-
+      !has(object.spec.nodeName) || object.spec.nodeName == '' ||
+      request.userInfo.username == 'system:serviceaccount:gated-system:gated-scheduler'
+    message: "a pod with a privacy requirement must not name its node"
+    reason: Forbidden
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: privacy-pods-go-through-the-gates
+spec:
+  policyName: privacy-pods-go-through-the-gates
+  validationActions: [Deny]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        gates-enforced: "true"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: residency-namespaces-declare-residency
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups: [""]
+      apiVersions: ["v1"]
+      operations: ["CREATE"]
+      resources: ["pods"]
+  validations:
+  - expression: >-
+      has(object.metadata.annotations) &&
+      'placement-gates/gdpr-required' in object.metadata.annotations &&
+      object.metadata.annotations['placement-gates/gdpr-required'] == 'true'
+    message: "a pod in a namespace classified EEA must declare residency (placement-gates/gdpr-required: \"true\")"
+    reason: Forbidden
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: residency-namespaces-declare-residency
+spec:
+  policyName: residency-namespaces-declare-residency
+  validationActions: [Deny]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        gates-enforced: "true"
+        data-residency: eea
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: isolation-namespaces-declare-isolation
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups: [""]
+      apiVersions: ["v1"]
+      operations: ["CREATE"]
+      resources: ["pods"]
+  validations:
+  - expression: >-
+      has(object.metadata.annotations) &&
+      'placement-gates/isolation-required' in object.metadata.annotations &&
+      object.metadata.annotations['placement-gates/isolation-required'] == 'true'
+    message: "a pod in a namespace classified for isolation must declare isolation (placement-gates/isolation-required: \"true\")"
+    reason: Forbidden
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: encryption-namespaces-declare-encryption
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups: [""]
+      apiVersions: ["v1"]
+      operations: ["CREATE"]
+      resources: ["pods"]
+  validations:
+  - expression: >-
+      has(object.metadata.annotations) &&
+      'placement-gates/encryption-required' in object.metadata.annotations &&
+      object.metadata.annotations['placement-gates/encryption-required'] == 'true'
+    message: "a pod in a namespace classified for encryption must declare encryption (placement-gates/encryption-required: \"true\")"
+    reason: Forbidden
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: isolation-namespaces-declare-isolation
+spec:
+  policyName: isolation-namespaces-declare-isolation
+  validationActions: [Deny]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        gates-enforced: "true"
+        workload-isolation: required
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: encryption-namespaces-declare-encryption
+spec:
+  policyName: encryption-namespaces-declare-encryption
+  validationActions: [Deny]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        gates-enforced: "true"
+        data-encryption: required
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: privacy-requirements-are-fixed-at-creation
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups: [""]
+      apiVersions: ["v1"]
+      operations: ["UPDATE"]
+      resources: ["pods"]
+  validations:
+  - expression: >-
+      ['placement-gates/gdpr-required', 'placement-gates/isolation-required', 'placement-gates/encryption-required'].all(k,
+        (has(object.metadata.annotations) && k in object.metadata.annotations ? object.metadata.annotations[k] : '') ==
+        (has(oldObject.metadata.annotations) && k in oldObject.metadata.annotations ? oldObject.metadata.annotations[k] : ''))
+    message: "a pod's privacy requirements cannot be changed after it is created"
+    reason: Forbidden
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: privacy-requirements-are-fixed-at-creation
+spec:
+  policyName: privacy-requirements-are-fixed-at-creation
+  validationActions: [Deny]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        gates-enforced: "true"

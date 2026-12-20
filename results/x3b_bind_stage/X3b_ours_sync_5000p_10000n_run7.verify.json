@@ -1,0 +1,9 @@
+{
+  "entries": 10000,
+  "decisions": 5000,
+  "outcomes": 5000,
+  "chain_ok": true,
+  "anchor_ok": true,
+  "ok": true,
+  "verify_ms": 713.249
+}

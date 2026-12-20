@@ -1,0 +1,81 @@
+
+balanced priority, every node (pod without requirements): 500 nodes
+  term                                 min     max   range    mean      sd var share
+  performance                        0.224   1.000   0.776   0.575   0.247     10.1%
+  exposure                           0.000   1.000   1.000   0.692   0.462     35.4%
+  isolation                          0.000   1.000   1.000   0.641   0.279     12.9%
+  encryption (storage + traffic)     0.000   1.874   1.874   1.657   0.359     21.4%
+  data protection                    0.000   1.000   1.000   0.562   0.370     22.7%
+  total score                        1.575   5.816   4.241   4.127   0.776    100.0%
+
+balanced priority, nodes that pass the residency gate: 125 nodes
+  term                                 min     max   range    mean      sd var share
+  performance                        0.231   0.981   0.750   0.571   0.236     11.9%
+  exposure                           0.000   1.000   1.000   0.704   0.456     44.6%
+  isolation                          0.000   1.000   1.000   0.659   0.279     16.7%
+  encryption (storage + traffic)     0.792   1.873   1.081   1.629   0.377     30.4%
+  data protection                    1.000   1.000   0.000   1.000   0.000      0.0%
+  total score                        2.937   5.816   2.879   4.564   0.684    100.0%
+
+balanced priority, nodes that pass the residency, isolation and encryption gates: 103 nodes
+  term                                 min     max   range    mean      sd var share
+  performance                        0.231   0.977   0.747   0.570   0.234     12.5%
+  exposure                           0.000   1.000   1.000   0.709   0.454     47.3%
+  isolation                          0.500   1.000   0.500   0.753   0.201      9.2%
+  encryption (storage + traffic)     0.794   1.873   1.080   1.634   0.369     31.2%
+  data protection                    1.000   1.000   0.000   1.000   0.000      0.0%
+  total score                        2.937   5.816   2.879   4.665   0.661    100.0%
+
+privacy priority, every node (pod without requirements): 500 nodes
+  term                                 min     max   range    mean      sd var share
+  performance                        0.112   0.500   0.388   0.288   0.123      0.7%
+  exposure                           0.000   2.000   2.000   1.384   0.923     39.2%
+  isolation                          0.000   2.000   2.000   1.281   0.558     14.3%
+  encryption (storage + traffic)     0.000   3.747   3.747   3.314   0.717     23.6%
+  data protection                    0.000   2.000   2.000   1.125   0.740     25.1%
+  total score                        2.500  10.200   7.701   7.392   1.475    100.0%
+
+privacy priority, nodes that pass the residency gate: 125 nodes
+  term                                 min     max   range    mean      sd var share
+  performance                        0.115   0.490   0.375   0.286   0.118      0.9%
+  exposure                           0.000   2.000   2.000   1.408   0.913     51.2%
+  isolation                          0.000   2.000   2.000   1.318   0.558     19.2%
+  encryption (storage + traffic)     1.584   3.747   2.163   3.259   0.753     34.9%
+  data protection                    2.000   2.000   0.000   2.000   0.000      0.0%
+  total score                        4.984  10.200   5.216   8.271   1.276    100.0%
+
+privacy priority, nodes that pass the residency, isolation and encryption gates: 103 nodes
+  term                                 min     max   range    mean      sd var share
+  performance                        0.115   0.489   0.373   0.285   0.117      0.9%
+  exposure                           0.000   2.000   2.000   1.417   0.909     54.2%
+  isolation                          1.000   2.000   1.000   1.507   0.402     10.6%
+  encryption (storage + traffic)     1.587   3.747   2.159   3.267   0.738     35.8%
+  data protection                    2.000   2.000   0.000   2.000   0.000      0.0%
+  total score                        4.984  10.200   5.216   8.477   1.234    100.0%
+
+performance priority, every node (pod without requirements): 500 nodes
+  term                                 min     max   range    mean      sd var share
+  performance                        0.673   3.000   2.327   1.726   0.741     91.7%
+  exposure                           0.000   0.300   0.300   0.208   0.138      3.2%
+  isolation                          0.000   0.300   0.300   0.192   0.084      1.2%
+  encryption (storage + traffic)     0.000   0.562   0.562   0.497   0.108      1.9%
+  data protection                    0.000   0.300   0.300   0.169   0.111      2.1%
+  total score                        1.087   4.371   3.285   2.791   0.774    100.0%
+
+performance priority, nodes that pass the residency gate: 125 nodes
+  term                                 min     max   range    mean      sd var share
+  performance                        0.692   2.942   2.250   1.714   0.707     91.6%
+  exposure                           0.000   0.300   0.300   0.211   0.137      3.4%
+  isolation                          0.000   0.300   0.300   0.198   0.084      1.3%
+  encryption (storage + traffic)     0.238   0.562   0.324   0.489   0.113      2.3%
+  data protection                    0.300   0.300   0.000   0.300   0.000      0.0%
+  total score                        1.727   4.371   2.644   2.911   0.739    100.0%
+
+performance priority, nodes that pass the residency, isolation and encryption gates: 103 nodes
+  term                                 min     max   range    mean      sd var share
+  performance                        0.692   2.932   2.240   1.709   0.701     92.6%
+  exposure                           0.000   0.300   0.300   0.213   0.136      3.5%
+  isolation                          0.150   0.300   0.150   0.226   0.060      0.7%
+  encryption (storage + traffic)     0.238   0.562   0.324   0.490   0.111      2.3%
+  data protection                    0.300   0.300   0.000   0.300   0.000      0.0%
+  total score                        1.727   4.371   2.644   2.937   0.728    100.0%

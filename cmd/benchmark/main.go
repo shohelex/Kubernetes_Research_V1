@@ -50,6 +50,9 @@ func main() {
 	churnTarget := flag.String("label-churn-target", "random", "random or top")
 	auditLog := flag.String("audit-log", "", "decision log path prefix")
 	auditMode := flag.String("audit-mode", "sync", "sync or async")
+	bindStage := flag.Bool("bind-stage", false, "bind in a separate stage once the decision record is durable")
+	holdBindFlag := flag.String("hold-bind", "", "test switch: none, before or after (relabel the booked node around the bind)")
+	holdBindOut := flag.String("hold-bind-out", "", "file for the hold-bind record")
 	flag.Parse()
 
 	if *utilLimit <= 0 || *utilLimit > 1 {
@@ -119,6 +122,9 @@ func main() {
 		LabelChurnTarget:     *churnTarget,
 		AuditLog:             *auditLog,
 		AuditMode:            *auditMode,
+		BindStage:            *bindStage,
+		HoldBind:             *holdBindFlag,
+		HoldBindOut:          *holdBindOut,
 		Scorer:               scorer,
 		ReuseClasses:         *reuseClasses,
 		KeepCompliant:        *keepCompliant,

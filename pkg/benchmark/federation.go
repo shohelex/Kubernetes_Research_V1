@@ -109,6 +109,25 @@ func (cs *clusterSet) loadNodes(cfg Config) ([]types.Node, error) {
 	var all []types.Node
 	for _, name := range cs.names {
 		c := cs.clients[name]
+		if cfg.RealNodes {
+			nodes, err := generators.ReadRealNodes(c)
+			if err != nil {
+				return nil, fmt.Errorf("cluster %s: reading real nodes: %w", name, err)
+			}
+			if len(nodes) == 0 {
+				return nil, fmt.Errorf("cluster %s: no node carries %s=true", name, generators.RealNodeLabel)
+			}
+			region := types.Region(cs.regions[name])
+			for i := range nodes {
+				nodes[i].Cluster = name
+				if region != "" {
+					nodes[i].Region = region
+				}
+			}
+			fmt.Printf("  cluster %s: %d real nodes (%s)\n", name, len(nodes), region)
+			all = append(all, nodes...)
+			continue
+		}
 		if !cfg.SkipNodeCreation {
 			if err := generators.DeleteKWOKNodes(c); err != nil {
 				fmt.Printf("  cluster %s: could not clean old nodes: %v\n", name, err)
