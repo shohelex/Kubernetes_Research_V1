@@ -118,7 +118,7 @@ In a labelled namespace a pod with a requirement must name `gated-scheduler` and
 | Folder | What was run |
 |---|---|
 | `x1_label_after_booking` | 180 trials on kubelet-backed clusters (Hetzner Cloud, one and three clusters): the booked node is relabelled out of Europe before or after the bind (`-hold-bind`) |
-| `x2_admission` | the required affinity added by a ValidatingAdmissionPolicy in front of the webhook, with the webhook up, failing open and failing closed; `probes/` has the control-plane restart |
+| `x2_admission` | the webhook backed by a ValidatingAdmissionPolicy that refuses a residency-bound pod without the required affinity (webhook up, failing open, failing closed), and our own rules; `probes/` has the control-plane restart |
 | `x3_speed` | throughput against kube-scheduler as shipped and with a reduced plugin set, decision log off, async and sync; 500, 5,000 and 10,000 nodes, ten seeds |
 | `x3b_bind_stage` | the same with `-bind-stage` |
 | `x3c_log_disk` | the same with the sync log on the disk etcd uses and on a disk of its own |
